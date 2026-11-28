@@ -1838,7 +1838,7 @@ export default function LuxuryFashionStoreV7() {
               className="cursor-pointer select-none hover:text-stone-800 transition text-[11px]"
               title="مدخل الإدارة السرية"
             >
-              © {new Date().getFullYear()} جميع الحقوق محفوظة لـ {brandNameAr}.
+              © 2026 جميع الحقوق محفوظة لـ {brandNameAr}.
             </p>
           </footer>
         </main>
