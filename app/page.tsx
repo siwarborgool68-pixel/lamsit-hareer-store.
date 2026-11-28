@@ -383,13 +383,15 @@ export const uploadStoreMedia = async (file: File): Promise<string | null> => {
 
 export default function LuxuryFashionStoreV7() {
   const [lang, setLang] = useState<"ar" | "en">("ar");
-const [emailConfig, setEmailConfig] = useState({
-  enabled: false,
-  adminEmail: "",
-  serviceId: "",
-  templateId: "",
-  publicKey: "",
-});
+  const [emailConfig, setEmailConfig] = useState<any>({ enabled: false, adminEmail: "", serviceId: "", templateId: "", publicKey: "" });
+
+ const [emailConfig, setEmailConfig] = useState<any>({
+    enabled: false,
+    adminEmail: "",
+    serviceId: "",
+    templateId: "",
+    publicKey: "",
+  });
 
   // الإدارة والأمان السحابي (دخول الإدارة مفتوح بشكل مباشر لراحة المستخدم)
   const [adminMode, setAdminMode] = useState(false);
@@ -398,7 +400,7 @@ const [emailConfig, setEmailConfig] = useState({
   const [loginError, setLoginError] = useState("");
   const [supabaseConnected, setSupabaseConnected] = useState(false);
   const [activeAdminTab, setActiveAdminTab] = useState<
-    "orders" | "products" | "inventory" | "analytics" | "expenses" | "categories" | "coupons" | "theme" | "email" | "cloud" | "backup"
+    "orders" | "products" | "inventory" | "analytics" | "expenses" | "categories" | "coupons" | "theme" | "cloud" | "backup"
   >("products");
   const [loaded, setLoaded] = useState(false);
   const [showAnnouncementBar, setShowAnnouncementBar] = useState(true);
@@ -1524,21 +1526,7 @@ const [emailConfig, setEmailConfig] = useState({
               </div>
             </div>
           )}
-
-            {activeAdminTab === "email" && (
-              <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-6">
-            
-                  <button
-                    onClick={() => alert(emailConfig.enabled ? "تم حفظ إعدادات إشعارات البريد بنجاح وهي مفعّلة الآن!" : "تم حفظ الإعدادات (الخدمة غير مفعّلة حالياً)")}
-                    className="rounded-xl bg-stone-900 px-6 py-2.5 text-xs font-bold text-white shadow hover:bg-stone-800"
-                  >
-                    حفظ إعدادات البريد 💾
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {activeAdminTab === "theme" && (
+{activeAdminTab === "theme" && (
             <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-6 max-w-2xl mx-auto">
               <h2 className="text-lg font-bold border-b pb-3">🎨 {t("تخصيص الهوية البصرية واسم المتجر والألوان", "Theme & Visual Identity")}</h2>
               <div className="space-y-4 text-xs">
