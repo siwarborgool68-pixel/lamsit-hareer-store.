@@ -387,7 +387,7 @@ export default function LuxuryFashionStoreV7() {
   // الإدارة والأمان السحابي (دخول الإدارة مفتوح بشكل مباشر لراحة المستخدم)
   const [adminMode, setAdminMode] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(true);
-  const [adminPasswordInput, setAdminPasswordInput] = useState("123456");
+  const [adminPasswordInput, setAdminPasswordInput] = useState("Abood@522302");
   const [loginError, setLoginError] = useState("");
   const [supabaseConnected, setSupabaseConnected] = useState(false);
   const [activeAdminTab, setActiveAdminTab] = useState<
@@ -420,6 +420,20 @@ export default function LuxuryFashionStoreV7() {
   const [expenses, setExpenses] = useState<ExpenseRecord[]>(INITIAL_EXPENSES);
   const [flaggedPhones, setFlaggedPhones] = useState<string[]>(["0791112233"]);
   const [newOrderAlert, setNewOrderAlert] = useState<string | null>(null);
+
+  const toggleAdminWithPassword = () => {
+    if (!adminMode) {
+      const pass = window.prompt(lang === "ar" ? "🔒 أدخل كلمة مرور الإدارة للدخول:" : "🔒 Enter Admin Password:");
+      if (pass === "Abood@522302") {
+        setAdminMode(true);
+        setIsAdminAuthenticated(true);
+      } else if (pass !== null) {
+        alert(lang === "ar" ? "❌ كلمة المرور غير صحيحة!" : "❌ Incorrect Password!");
+      }
+    } else {
+      setAdminMode(false);
+    }
+  };
 
   // 3. سلة المشتريات التفاعلية
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -580,6 +594,19 @@ export default function LuxuryFashionStoreV7() {
   }, []);
 
   // الحفظ التلقائي في LocalStorage
+  
+  // اختصار سري لدخول الإدارة (Ctrl + Shift + A) مع كلمة السر
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a" || e.key === "ش")) {
+        e.preventDefault();
+        toggleAdminWithPassword();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [adminMode, lang]);
+
   useEffect(() => {
     if (loaded) {
       localStorage.setItem("lux_store_cart_v8", JSON.stringify(cart));
@@ -923,12 +950,14 @@ export default function LuxuryFashionStoreV7() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => setAdminMode(!adminMode)}
-              className="rounded-full bg-[#1c1917] px-4 py-1.5 text-xs font-bold text-white shadow-md hover:bg-stone-800 transition"
-            >
-              {adminMode ? t("🛍️ العودة للمتجر", "🛍️ View Store") : t("⚙️ لوحة الإدارة المطلقة", "⚙️ Admin Panel")}
-            </button>
+            {adminMode && (
+              <button
+                onClick={() => setAdminMode(false)}
+                className="rounded-full bg-[#1c1917] px-4 py-1.5 text-xs font-bold text-white shadow-md hover:bg-stone-800 transition"
+              >
+                🛍️ {t("العودة للمتجر", "View Store")}
+              </button>
+            )}
 
             <button onClick={() => setLang(lang === "ar" ? "en" : "ar")} className="text-xs font-bold text-stone-600 hover:text-black">
               {lang === "ar" ? "English" : "العربية"}
@@ -1799,6 +1828,19 @@ export default function LuxuryFashionStoreV7() {
               );
             })}
           </div>
+
+          <footer className="mt-16 border-t pt-8 pb-12 text-center text-xs text-stone-500 space-y-3">
+            <p className="font-bold text-stone-700">
+              {brandNameAr} — {taglineAr}
+            </p>
+            <p 
+              onClick={toggleAdminWithPassword}
+              className="cursor-pointer select-none hover:text-stone-800 transition text-[11px]"
+              title="مدخل الإدارة السرية"
+            >
+              © {new Date().getFullYear()} جميع الحقوق محفوظة لـ {brandNameAr}.
+            </p>
+          </footer>
         </main>
       )}
 
