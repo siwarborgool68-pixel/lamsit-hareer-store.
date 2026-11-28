@@ -383,15 +383,6 @@ export const uploadStoreMedia = async (file: File): Promise<string | null> => {
 
 export default function LuxuryFashionStoreV7() {
   const [lang, setLang] = useState<"ar" | "en">("ar");
-  const [emailConfig, setEmailConfig] = useState<any>({ enabled: false, adminEmail: "", serviceId: "", templateId: "", publicKey: "" });
-
- const [emailConfig, setEmailConfig] = useState<any>({
-    enabled: false,
-    adminEmail: "",
-    serviceId: "",
-    templateId: "",
-    publicKey: "",
-  });
 
   // الإدارة والأمان السحابي (دخول الإدارة مفتوح بشكل مباشر لراحة المستخدم)
   const [adminMode, setAdminMode] = useState(false);

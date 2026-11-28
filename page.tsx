@@ -391,7 +391,7 @@ export default function LuxuryFashionStoreV7() {
   const [loginError, setLoginError] = useState("");
   const [supabaseConnected, setSupabaseConnected] = useState(false);
   const [activeAdminTab, setActiveAdminTab] = useState<
-    "orders" | "products" | "inventory" | "analytics" | "expenses" | "categories" | "coupons" | "theme" | "email" | "cloud" | "backup"
+    "orders" | "products" | "inventory" | "analytics" | "expenses" | "categories" | "coupons" | "theme" | "cloud" | "backup"
   >("products");
   const [loaded, setLoaded] = useState(false);
   const [showAnnouncementBar, setShowAnnouncementBar] = useState(true);
@@ -1517,82 +1517,7 @@ export default function LuxuryFashionStoreV7() {
               </div>
             </div>
           )}
-
-            {activeAdminTab === "email" && (
-              <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-6">
-                <h2 className="text-lg font-bold border-b pb-3">📧 {t("إعدادات إشعارات البريد الإلكتروني للطلبات", "Email Alerts Settings")}</h2>
-                
-                <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-2">
-                  <p className="font-bold">💡 كيف تصلك إشعارات البريد الإلكتروني عند كل طلب جديد؟</p>
-                  <p>عند تفعيل هذه الميزة وربط حسابك المجاني على <strong>EmailJS</strong>، سيصلك إشعار فوري على بريدك يحتوي على رقم الطلب، اسم الزبون، ورقم هاتف وعنوان الطلب.</p>
-                </div>
-
-                <div className="space-y-4 max-w-xl">
-                  <label className="flex items-center gap-2 text-sm font-bold text-stone-800 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={emailConfig.enabled}
-                      onChange={(e) => setEmailConfig({ ...emailConfig, enabled: e.target.checked })}
-                      className="h-4 w-4 rounded accent-stone-900"
-                    />
-                    تفعيل إرسال إشعار بريد إلكتروني تلقائي فور تثبيت كل طلب
-                  </label>
-
-                  <div>
-                    <label className="block text-xs font-bold mb-1">البريد الإلكتروني للإدارة (الذي يستقبل الإشعارات)</label>
-                    <input
-                      type="email"
-                      value={emailConfig.adminEmail}
-                      onChange={(e) => setEmailConfig({ ...emailConfig, adminEmail: e.target.value })}
-                      className="w-full rounded-xl border p-2.5 text-xs"
-                      placeholder="store.admin@example.com"
-                    />
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    <div>
-                      <label className="block text-xs font-bold mb-1">Service ID</label>
-                      <input
-                        type="text"
-                        value={emailConfig.serviceId}
-                        onChange={(e) => setEmailConfig({ ...emailConfig, serviceId: e.target.value })}
-                        className="w-full rounded-xl border p-2.5 text-xs font-mono"
-                        placeholder="service_xxxx"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-1">Template ID</label>
-                      <input
-                        type="text"
-                        value={emailConfig.templateId}
-                        onChange={(e) => setEmailConfig({ ...emailConfig, templateId: e.target.value })}
-                        className="w-full rounded-xl border p-2.5 text-xs font-mono"
-                        placeholder="template_xxxx"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-1">Public Key</label>
-                      <input
-                        type="text"
-                        value={emailConfig.publicKey}
-                        onChange={(e) => setEmailConfig({ ...emailConfig, publicKey: e.target.value })}
-                        className="w-full rounded-xl border p-2.5 text-xs font-mono"
-                        placeholder="user_xxxx"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => alert(emailConfig.enabled ? "تم حفظ إعدادات إشعارات البريد بنجاح وهي مفعّلة الآن!" : "تم حفظ الإعدادات (الخدمة غير مفعّلة حالياً)")}
-                    className="rounded-xl bg-stone-900 px-6 py-2.5 text-xs font-bold text-white shadow hover:bg-stone-800"
-                  >
-                    حفظ إعدادات البريد 💾
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {activeAdminTab === "theme" && (
+{activeAdminTab === "theme" && (
             <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-6 max-w-2xl mx-auto">
               <h2 className="text-lg font-bold border-b pb-3">🎨 {t("تخصيص الهوية البصرية واسم المتجر والألوان", "Theme & Visual Identity")}</h2>
               <div className="space-y-4 text-xs">
